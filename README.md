@@ -74,6 +74,15 @@ Every change you send to GitHub rebuilds and republishes the site by itself in a
 
 ---
 
+## Updating a site you already published
+
+When you get a new version of the project as a zip:
+1. In VS Code, click **Sync Changes** (or the circular arrows at the bottom left) to bring in anything you changed on github.com.
+2. In File Explorer or Finder, open your `fieldbridge-analytics` folder and delete the `docs` and `src` folders. Leave the hidden `.git` folder alone.
+3. Copy `docs`, `src`, `.github`, `.gitignore` and `README.md` from the new zip into your folder. Replace any files when asked.
+4. In VS Code, open **Source Control**. Type a message such as "Website update", click **Commit**, then **Sync Changes**.
+5. Wait for the green tick in the **Actions** tab, then refresh the site with Ctrl+F5.
+
 ## Part B: Add photos (from the GitHub website or VS Code)
 
 There are three photo folders. Upload a photo to any of them and the site updates by itself in about 2 minutes. Large phone photos are resized and compressed automatically, so you can upload them straight from your phone.
@@ -92,7 +101,15 @@ To remove a photo, open it on GitHub, click the **...** menu, choose **Delete fi
 | `src/static/img/projects/` | Replaces a project's drawn cover with your photo, on the Work page and on the project's own page. | The project's web address name, for example `farmer-sms-notification-system.jpg`. It is the last part of the project page link. |
 | `src/static/img/photos/` | Fills the fixed photo spots across the site (portrait, home page, services, industries). | The exact names in the table below. Upper or lower case does not matter, and JPG, JPEG, PNG and WEBP all work. |
 
-Until you add a photo, its spot shows a drawn aerial farm scene, so no image is ever broken.
+Every spot already has an image: laptop and phone screen mockups built in code (not AI generated) from `src/tools/mockups.py`. A photo you upload with the same file name replaces the mockup.
+
+To regenerate the mockups after you change their text (optional, on your computer):
+```
+pip install playwright pillow
+python -m playwright install chromium
+cd src
+python tools/mockups.py
+```
 
 | File name | Where it shows | Shape and size |
 |---|---|---|
@@ -100,7 +117,8 @@ Until you add a photo, its spot shows a drawn aerial farm scene, so no image is 
 | field-team.jpg | Home page | Portrait, 1200 × 1500 |
 | training-session.jpg | About page | Landscape, 1800 × 1200 |
 | industry-agriculture.jpg, industry-ngo.jpg, industry-research.jpg, industry-sme.jpg | Industry pages and home | Wide, 2400 × 1030 |
-| service-research-surveys-mel.jpg, service-data-analytics-bi.jpg, service-data-engineering-automation.jpg, service-erp-systems.jpg, service-software-web-development.jpg, service-cloud-devops.jpg, service-gis-geospatial.jpg, service-training-capacity-building.jpg | Each service page | Portrait, 1200 × 1500 |
+| service-research-surveys-mel.jpg, service-data-analytics-bi.jpg, service-data-engineering-automation.jpg, service-erp-systems.jpg, service-custom-software.jpg, service-website-development.jpg, service-cloud-devops.jpg, service-gis-geospatial.jpg, service-training-capacity-building.jpg | Each service page | Portrait, 1200 × 1500 |
+| orchardone-hero.jpg, orchardone-field.jpg, orchardone-portal.jpg | OrchardOne page and home | Landscape, 1800 × 1200 |
 
 Get permission from anyone who can be recognised in a photo, and never show farmer names, ID numbers or other personal data.
 
@@ -114,7 +132,9 @@ All the text is in `src/content.py`:
 * **Hide a project:** set `"publish": False`.
 * **Show a project on the home page:** set `"featured": True`. The home page shows the first five featured projects.
 * **Add an article:** add a block to `ARTICLES`.
-* **Colours:** edit the variables at the top of `src/static/css/style.css`. The main ones are `--bg` (dark green), `--lime` (yellow green) and `--sun` (yellow).
+* **Colours:** edit the variables at the top of `src/static/css/style.css`. The main ones are `--bg` (dark green), `--lime` (yellow green) and `--sun` (logo orange).
+* **OrchardOne page:** the `ORCHARDONE` block. Brochure images are in `src/static/img/brand/`.
+* **Hosting options text:** the `HOSTING` block.
 
 ---
 

@@ -16,8 +16,8 @@ SITE = {
     # When you buy a domain, change it to e.g. "https://fieldbridgeanalytics.com" and rebuild.
     "url": "https://kumahgeorge208.github.io/fieldbridge-analytics",
     "email": "kumahgeorge208@gmail.com",
-    "phone": "+233 54 205 3633",
-    "phone_raw": "233542053633",          # also used for WhatsApp
+    "phone": "+233 54 205 3653",
+    "phone_raw": "233542053653",          # also used for WhatsApp
     "phone2": "+233 55 805 4489",
     "phone2_raw": "233558054489",
     "city": "Accra, Ghana",
@@ -59,7 +59,7 @@ SERVICES = [
             "Monitoring, evaluation and learning (MEL) frameworks and indicator tracking",
             "Baseline, midline, endline and supplier assessment reports",
         ],
-        "tools": ["surveycto", "kobocollect", "odk", "cropin", "limesurvey", "qualtrics", "open-foris-arena", "stata", "spss", "r"],
+        "tools": ["surveycto", "kobocollect", "odk", "cropin", "limesurvey", "qualtrics", "open-foris-arena", "stata", "spss", "jamovi", "r"],
         "for": "NGOs, donor funded programmes, research teams and agribusiness sustainability units.",
         "icon": "survey",
     },
@@ -76,11 +76,11 @@ SERVICES = [
             "Power BI, Looker Studio and Tableau dashboards",
             "Formula driven Excel management reports with KPI cards and charts",
             "Forecast against actual analysis for supply, production and sales",
-            "Regression, time series and yield forecasting in R and Python",
+            "Regression, time series and yield forecasting in R, Python, Stata and EViews",
             "Quality analysis by variety, area, season and supplier",
             "Report writing for senior management, head offices and donors",
         ],
-        "tools": ["power-bi", "looker-studio", "tableau", "excel", "r", "python", "stata", "spss", "sql"],
+        "tools": ["power-bi", "looker-studio", "tableau", "excel", "r", "python", "stata", "spss", "eviews", "jamovi", "sql"],
         "for": "Operations managers, finance teams, head offices and programme leads.",
         "icon": "chart",
     },
@@ -128,24 +128,49 @@ SERVICES = [
         "icon": "erp",
     },
     {
-        "slug": "software-web-development",
-        "name": "Software and web development",
-        "short": "Web apps, business websites and online stores, built without WordPress.",
+        "slug": "custom-software",
+        "name": "Custom software for organisations",
+        "short": "Systems built around how your organisation works, hosted online or installed on your own server.",
         "intro": (
-            "We build fast, secure websites and web applications on modern frameworks. Field "
-            "teams get apps that work on a phone in the farm. Businesses get websites and "
-            "online stores that load quickly on mobile data and are easy to update."
+            "When spreadsheets and off the shelf apps stop fitting, we build the system your "
+            "team actually needs: a web portal for managers, an offline mobile app for the "
+            "field, approvals, reports and exports to Excel. You choose where it runs. We can "
+            "host it for you, publish it online on your own domain, or install it on a server "
+            "in your office so it keeps working on your local network even without internet."
         ),
         "deliverables": [
-            "Business and organisation websites",
-            "E-commerce stores on Bagisto (Laravel) with a visual theme editor",
-            "Data capture web apps for field teams on Google Apps Script or Flask",
-            "Machine learning web apps in Python and Flask",
-            "Receipts, invoices and branded business documents",
-            "Domain, hosting and SSL setup",
+            "Web portals and internal systems for managers and staff",
+            "Offline first mobile apps for field officers that sync when the network returns",
+            "Farmer, member, client, stock and loan management modules",
+            "Approval workflows, role based access and audit trails",
+            "Dashboards and one click exports to Excel and PDF",
+            "Deployment on our cloud, online on your domain, or on your own local server",
+            "Training, documentation, support and updates",
         ],
-        "tools": ["python", "flask", "javascript", "html-css", "sqlite", "laravel", "bagisto", "laravel-herd", "widgetizer", "google-apps-script"],
-        "for": "SMEs, clinics, farms, churches and organisations that need a reliable web presence.",
+        "tools": ["python", "flask", "frappe", "javascript", "html-css", "mariadb", "sqlite", "google-apps-script", "docker", "linux"],
+        "for": "Agribusinesses, NGOs, cooperatives, schools, clinics, churches and any organisation that values its data.",
+        "icon": "app",
+    },
+    {
+        "slug": "website-development",
+        "name": "Website development",
+        "short": "Professional websites and online stores at a fair price, built without WordPress.",
+        "intro": (
+            "Still running your business only on WhatsApp, Instagram or TikTok? A professional "
+            "website makes you easier to find, easier to trust and easier to buy from. We "
+            "design and build fast, secure, mobile friendly websites and online stores, connect "
+            "your domain and business email, and show you how to update your own content."
+        ),
+        "deliverables": [
+            "Business, organisation and portfolio websites",
+            "Online stores on Bagisto (Laravel) with a visual editor",
+            "Booking, enquiry and WhatsApp contact buttons",
+            "Domain, hosting, SSL and business email setup",
+            "Google Business Profile and basic search optimisation",
+            "Careers, news and gallery pages you can update yourself",
+        ],
+        "tools": ["html-css", "javascript", "laravel", "bagisto", "laravel-herd", "widgetizer", "python", "github"],
+        "for": "Small businesses, clinics, farms, churches, schools and NGOs that need a credible web presence.",
         "icon": "web",
     },
     {
@@ -233,7 +258,7 @@ INDUSTRIES = [
             "Field officer visits that are hard to track and report on",
             "Certification and supplier assessments that donors and buyers ask for",
         ],
-        "services": ["research-surveys-mel", "data-engineering-automation", "data-analytics-bi", "erp-systems", "gis-geospatial"],
+        "services": ["custom-software", "research-surveys-mel", "data-engineering-automation", "data-analytics-bi", "erp-systems", "gis-geospatial"],
     },
     {
         "slug": "ngos-development",
@@ -251,7 +276,7 @@ INDUSTRIES = [
             "Indicator reports that take weeks to compile",
             "Teams that need training to use their own data",
         ],
-        "services": ["research-surveys-mel", "data-analytics-bi", "training-capacity-building", "gis-geospatial"],
+        "services": ["research-surveys-mel", "data-analytics-bi", "custom-software", "training-capacity-building", "gis-geospatial"],
     },
     {
         "slug": "research-institutions",
@@ -273,13 +298,14 @@ INDUSTRIES = [
     },
     {
         "slug": "smes-community",
-        "name": "SMEs, clinics and community organisations",
+        "name": "SMEs and organisations",
         "photo": "industry-sme.jpg", "fb": "web",
-        "short": "Websites, online stores, ERP and reporting for growing organisations.",
+        "short": "Websites, custom systems, ERP and reporting for businesses, churches, schools and associations.",
         "intro": (
-            "Smaller organisations need the same reliability as large ones, at a sensible "
-            "cost. We build websites, online stores, receipts and automated finance and "
-            "attendance reports, and we set up ERPNext when a business outgrows Excel."
+            "Every organisation that values its data deserves reliable systems at a sensible "
+            "cost. We build websites and online stores, custom systems hosted online or on "
+            "your own server, automated finance and attendance reporting, and ERPNext when "
+            "a business outgrows Excel."
         ),
         "problems": [
             "No website, or one that is slow and hard to update",
@@ -287,7 +313,7 @@ INDUSTRIES = [
             "Finance and attendance records kept by hand",
             "Branded receipts and documents that look unprofessional",
         ],
-        "services": ["software-web-development", "erp-systems", "data-engineering-automation", "cloud-devops"],
+        "services": ["website-development", "custom-software", "erp-systems", "data-engineering-automation", "cloud-devops"],
     },
 ]
 
@@ -296,7 +322,7 @@ INDUSTRIES = [
 # ---------------------------------------------------------------------------
 TOOL_GROUPS = [
     ("Field data collection", ["surveycto", "kobocollect", "odk", "cropin", "limesurvey", "qualtrics", "open-foris-arena"]),
-    ("Statistics and analysis", ["r", "stata", "spss", "python", "excel"]),
+    ("Statistics and analysis", ["r", "stata", "spss", "eviews", "jamovi", "python", "excel"]),
     ("Dashboards and reporting", ["power-bi", "looker-studio", "tableau"]),
     ("Data engineering", ["sql", "mariadb", "pandas", "numpy", "rest-api", "sap-erp"]),
     ("Automation", ["google-apps-script", "google-sheets-api", "make", "textbee", "cropin-api"]),
@@ -309,7 +335,7 @@ TOOL_GROUPS = [
 TOOLS = {
     "surveycto": "SurveyCTO", "kobocollect": "KoboCollect", "odk": "ODK", "cropin": "Cropin",
     "limesurvey": "LimeSurvey", "qualtrics": "Qualtrics", "open-foris-arena": "Open Foris Arena",
-    "r": "R", "stata": "Stata", "spss": "SPSS", "python": "Python", "excel": "Advanced Excel",
+    "r": "R", "stata": "Stata", "spss": "SPSS", "eviews": "EViews", "jamovi": "Jamovi", "python": "Python", "excel": "Advanced Excel",
     "power-bi": "Power BI", "looker-studio": "Looker Studio", "tableau": "Tableau",
     "sql": "SQL", "mariadb": "MariaDB", "pandas": "Pandas", "numpy": "NumPy",
     "rest-api": "REST APIs", "sap-erp": "SAP ERP",
@@ -332,6 +358,34 @@ TOOLS = {
 EXPORTER = "A Swiss owned fruit processor and exporter in West Africa"
 
 PROJECTS = [
+    {
+        "slug": "orchardone",
+        "title": "OrchardOne outgrower management system",
+        "summary": "Farmers, plots, field officers, crop calendar and farmer loans in one system, with an offline app for the field.",
+        "client": "FieldBridge Analytics product", "countries": ["Ghana", "Côte d'Ivoire", "Burkina Faso"], "year": "2026",
+        "services": ["custom-software", "data-analytics-bi"], "industries": ["agriculture-agribusiness"],
+        "tools": ["python", "frappe", "mariadb", "javascript", "html-css", "docker", "linux"],
+        "status": "Live", "cover": "erp", "featured": True, "publish": True,
+        "link": "../../orchardone/",
+        "challenge": (
+            "Outgrower schemes for mango, cashew, cocoa and similar crops run on paper forms, "
+            "WhatsApp photos and spreadsheets. Managers cannot see which tasks are late, field "
+            "officers lose data when there is no network, and farmer loans are hard to track."
+        ),
+        "built": [
+            "Farmer and plot registration with GPS boundaries mapped by walking the plot",
+            "A crop calendar that creates every task, from pruning and paclobutrazol to flowering and harvest",
+            "An offline field officer app that saves photos and GPS and sends itself when the network returns",
+            "Farmer loans with approvals, repayments and recovery tracking",
+            "A management web portal with live season overview, officer performance and plot maps",
+            "Excel export on every report, and hosting online or on the client's own server",
+        ],
+        "results": [
+            "One system from field to harvest for managers and field officers",
+            "Photos and GPS proof on every field record",
+            "The client owns the system and the data",
+        ],
+    },
     # --- Agriculture and supply chain -------------------------------------
     {
         "slug": "farmer-sms-notification-system",
@@ -660,7 +714,7 @@ PROJECTS = [
         "title": "Plot registration web app",
         "summary": "A mobile friendly app that field teams use to register plots and capture agronomic data remotely.",
         "client": "An agribusiness client in Ghana", "countries": ["Ghana"], "year": "2026",
-        "services": ["software-web-development", "gis-geospatial"], "industries": ["agriculture-agribusiness"],
+        "services": ["custom-software", "gis-geospatial"], "industries": ["agriculture-agribusiness"],
         "tools": ["google-apps-script", "google-sheets-api", "javascript", "html-css"],
         "status": "Live", "cover": "map", "featured": False, "publish": True,
         "challenge": "Field teams were registering plots on paper and the office retyped everything, often weeks later.",
@@ -676,7 +730,7 @@ PROJECTS = [
         "title": "Crop yield prediction app",
         "summary": "A full stack Flask application that predicts crop yield with machine learning models.",
         "client": "Open source project", "countries": ["Ghana"], "year": "",
-        "services": ["software-web-development", "data-analytics-bi"], "industries": ["agriculture-agribusiness", "research-institutions"],
+        "services": ["custom-software", "data-analytics-bi"], "industries": ["agriculture-agribusiness", "research-institutions"],
         "tools": ["python", "flask", "javascript", "html-css", "sqlite"],
         "status": "Live", "cover": "chart", "featured": False, "publish": True,
         "link": "https://github.com/kumahgeorge208/agri_app",
@@ -689,7 +743,7 @@ PROJECTS = [
         "title": "Mango Clinic website",
         "summary": "A business website with a careers page for an agribusiness client, rebuilt after a rebrand.",
         "client": "Mango Clinic", "countries": ["Ghana"], "year": "2026",
-        "services": ["software-web-development"], "industries": ["smes-community", "agriculture-agribusiness"],
+        "services": ["website-development"], "industries": ["smes-community", "agriculture-agribusiness"],
         "tools": ["widgetizer", "html-css", "javascript"],
         "status": "Live", "cover": "web", "featured": False, "publish": True,
         "link": "https://mangoclinic.org/",
@@ -702,7 +756,7 @@ PROJECTS = [
         "title": "E-commerce store platform",
         "summary": "A Bagisto (Laravel) base for client online stores, with a visual theme editor clients can use.",
         "client": "FieldBridge Analytics", "countries": ["Ghana"], "year": "2026",
-        "services": ["software-web-development"], "industries": ["smes-community"],
+        "services": ["website-development"], "industries": ["smes-community"],
         "tools": ["bagisto", "laravel", "laravel-herd", "mariadb"],
         "status": "In progress", "cover": "web", "featured": False, "publish": True,
         "challenge": "Small businesses want to sell online but WordPress stores are slow, plugin heavy and easy to break.",
@@ -714,7 +768,7 @@ PROJECTS = [
         "title": "Nick-J Enterprise receipt",
         "summary": "A branded sales receipt for a trading business.",
         "client": "Nick-J Enterprise", "countries": ["Ghana"], "year": "2026",
-        "services": ["software-web-development"], "industries": ["smes-community"],
+        "services": ["custom-software"], "industries": ["smes-community"],
         "tools": ["excel"],
         "status": "In progress", "cover": "ledger", "featured": False, "publish": True,
         "challenge": "The business needed a professional receipt that reflects its brand and records each sale clearly.",
@@ -724,7 +778,7 @@ PROJECTS = [
     # --- Nonprofits and community ----------------------------------------
     {
         "slug": "church-finance-attendance-reports",
-        "title": "Church finance and attendance reports",
+        "title": "Finance and attendance reporting for a church",
         "summary": "Automated financial and attendance reports in Ghana cedis with weekly, monthly and yearly comparisons.",
         "client": "Liberation Ministry International", "countries": ["Ghana"], "year": "2026",
         "services": ["data-engineering-automation", "data-analytics-bi"], "industries": ["smes-community"],
@@ -801,6 +855,23 @@ PROJECTS = [
 # ---------------------------------------------------------------------------
 SOLUTIONS = [
     {
+        "slug": "orchardone",
+        "name": "OrchardOne",
+        "short": "Outgrower management from field to harvest: farmers, plots, field officers, crop calendar and farmer loans.",
+        "includes": ["Management web portal", "Offline app for field officers", "GPS plot mapping and photo proof", "Farmer loans, approvals and recovery", "Dashboards and Excel reports"],
+        "for": "Mango, cashew, cocoa, pineapple and other outgrower schemes",
+        "projects": ["orchardone"],
+        "page": "orchardone/",
+    },
+    {
+        "slug": "custom-systems",
+        "name": "Custom Systems, Hosted Your Way",
+        "short": "A system built for your organisation, running on our cloud, online on your domain, or on your own local server.",
+        "includes": ["Requirements workshop with your team", "Web portal and optional offline mobile app", "Your choice of hosting: cloud, online or local", "Training, handover and support"],
+        "for": "Organisations whose work no longer fits spreadsheets",
+        "projects": ["orchardone", "frappe-agribusiness-modules", "plot-registration-web-app"],
+    },
+    {
         "slug": "farmer-connect",
         "name": "FieldBridge Farmer Connect",
         "short": "SMS alerts for farmer networks: grades, payments, meeting reminders and advisories.",
@@ -825,16 +896,16 @@ SOLUTIONS = [
         "projects": ["weekly-visit-summary-automation", "labour-turnout-report", "production-attendance-report"],
     },
     {
-        "slug": "nonprofit-finance-reporter",
-        "name": "Church and Nonprofit Finance Reporter",
-        "short": "Simple data entry with automatic weekly, monthly and yearly finance and attendance reports.",
-        "includes": ["Income and expense report in your currency", "Attendance report", "Comparison charts", "Your logo and layout"],
-        "for": "Churches, associations and small NGOs",
+        "slug": "organisation-reporting",
+        "name": "Organisation Finance and Operations Reporting",
+        "short": "Simple data entry with automatic weekly, monthly and yearly reports on income, expenses, attendance, members, sales or stock.",
+        "includes": ["Income and expense reports in your currency", "Attendance, membership or sales reports", "Weekly, monthly and yearly comparison charts", "Your logo and layout, in Excel or as a web system"],
+        "for": "Any organisation that values its data: NGOs, churches, schools, associations, cooperatives and SMEs",
         "projects": ["church-finance-attendance-reports"],
     },
     {
         "slug": "sme-web-package",
-        "name": "SME Website and Store Package",
+        "name": "Business Website and Online Store",
         "short": "A fast business website, with an online store when you are ready to sell.",
         "includes": ["Mobile first website", "Bagisto online store option", "Domain, hosting and SSL", "Training to update your own content"],
         "for": "Small businesses, clinics and farms",
@@ -848,6 +919,34 @@ SOLUTIONS = [
         "for": "Donor funded programmes and NGOs",
         "projects": ["triennial-supplier-assessment", "farmer-surveys-enumerator-training"],
     },
+]
+
+# ---------------------------------------------------------------------------
+# OrchardOne product page
+# ---------------------------------------------------------------------------
+ORCHARDONE = {
+    "tagline": "Outgrower management, from field to harvest",
+    "intro": (
+        "One system for your farmers, plots, field officers, crop calendar and farmer loans. "
+        "A web portal for managers and an offline app for the field."
+    ),
+    "features": [
+        ("Farmers and plots with GPS boundaries", "Register farmers and map each plot by walking its boundary with a phone."),
+        ("A crop calendar that creates every task", "Set the season once. Pruning, paclobutrazol, flowering checks and harvest tasks are created and assigned automatically."),
+        ("Offline app for field officers", "Forms save on the phone with no network and send themselves when the network returns."),
+        ("Photos and GPS proof on every record", "Each visit carries photos, time and location, so you can trust what the field reports."),
+        ("Farmer loans, approvals and recovery", "Input and cash loans with manager approval, repayment schedules and recovery tracking."),
+        ("Dashboards and Excel reports", "Season overview, crop calendar progress, plot maps and officer performance. Every report exports to Excel."),
+        ("Works for many crops", "Mango, cashew, cocoa, pineapple, citrus and more."),
+        ("You own your system and your data", "Hosted by us, online on your domain, or installed on your own server."),
+    ],
+    "brochure": ["orchardone-1.png", "orchardone-2.png", "orchardone-3.png", "orchardone-4.png"],
+}
+
+HOSTING = [
+    ("Hosted by us", "We run the system on a secure cloud server with backups, SSL and updates. You just log in."),
+    ("Online on your domain", "Published on your own web address and cloud account, so the system carries your name."),
+    ("On your own server", "Installed on a computer or server in your office. It works on your local network, even when the internet is down."),
 ]
 
 DEMOS = [

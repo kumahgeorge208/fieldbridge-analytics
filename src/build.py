@@ -144,8 +144,8 @@ def status_chip(s):
 # ---------------------------------------------------------------------------
 # Layout
 # ---------------------------------------------------------------------------
-NAV = [("Services", "services/"), ("Work", "work/"), ("Solutions", "solutions/"),
-       ("Industries", "industries/"), ("About", "about/"), ("Insights", "insights/")]
+NAV = [("Services", "services/"), ("OrchardOne", "orchardone/"), ("Work", "work/"), ("Solutions", "solutions/"),
+       ("Industries", "industries/"), ("About", "about/")]
 
 
 def header(current):
@@ -180,7 +180,7 @@ def footer():
       </div>
       <div><h2>Services</h2><ul>{svc}</ul></div>
       <div><h2>Company</h2><ul>
-        <li><a href="{{R}}about/">About</a></li><li><a href="{{R}}work/">Work</a></li>
+        <li><a href="{{R}}orchardone/">OrchardOne</a></li><li><a href="{{R}}about/">About</a></li><li><a href="{{R}}work/">Work</a></li>
         <li><a href="{{R}}solutions/">Solutions</a></li><li><a href="{{R}}industries/">Industries</a></li>
         <li><a href="{{R}}tools/">Tools and technology</a></li><li><a href="{{R}}demos/">Open data and demos</a></li>{gallery_link}
         <li><a href="{{R}}insights/">Insights</a></li><li><a href="{{R}}contact/">Contact</a></li></ul></div>
@@ -375,6 +375,15 @@ def build_home():
   <ul class="svc-list">{svc}</ul>
 </div></section>
 
+<section class="band band--white"><div class="wrap split--even split" style="align-items:center">
+  {photo("orchardone-hero.jpg", "erp", "oo-hero", "photo photo--std", alt="OrchardOne on a laptop and phone")}
+  <div><span class="badge">Our product: OrchardOne</span>
+  <h2 style="font-size:var(--s3)">Outgrower management, from field to harvest</h2>
+  <p class="lead">One system for your farmers, plots, field officers, crop calendar and farmer loans. A web portal for managers and an offline app for the field.</p>
+  <ul class="checks"><li>Farmers and plots with GPS boundaries</li><li>Offline app with photo and GPS proof</li><li>Farmer loans, approvals and recovery</li><li>Hosted by us, online, or on your own server</li></ul>
+  <div class="btn-row"><a class="btn btn--primary" href="{{R}}orchardone/">See OrchardOne</a><a class="btn btn--ghost" href="{{R}}contact/?service=orchardone">Book a free demo</a></div></div>
+</div></section>
+
 <section class="band band--dark"><div class="wrap">
   <div class="sec-head"><h2>How a project runs</h2><p>Every engagement follows the path data takes, from the person answering a question in the field to the manager making a decision.</p></div>
   <ol class="process">{steps}</ol>
@@ -410,13 +419,27 @@ def build_home():
     page("", "FieldBridge Analytics | Data systems for agriculture and development in West Africa", S["description"], body, current="")
 
 
+def service_extra(s):
+    if s["slug"] in ("custom-software", "erp-systems"):
+        return hosting_block("Where your system runs")
+    if s["slug"] == "website-development":
+        return '''<section class="band band--white"><div class="wrap split--even split" style="align-items:center">
+<div><img class="flyer" src="{R}img/brand/website-development-offer.jpg" alt="FieldBridge Analytics website development offer: upgrade your brand with a professional website at a low cost" width="1080" height="1080" loading="lazy"></div>
+<div class="prose"><h2>Still selling only on WhatsApp, Instagram or TikTok?</h2>
+<p>Social media is a good start, but customers search for you, compare you and decide whether to trust you. A website gives you a permanent address, your own business email and a place to show your products, prices and contact details.</p>
+<ul class="checks"><li>Designed for phones first and fast on mobile data</li><li>WhatsApp, call and enquiry buttons on every page</li><li>Your domain, SSL and business email set up for you</li><li>Training so you can update your own content</li></ul>
+<a class="btn btn--primary" href="{R}contact/?service=website-development">Get started</a></div>
+</div></section>'''
+    return ""
+
+
 def build_services():
     rows = "".join(
         f'<li><a href="{{R}}services/{s["slug"]}/">{G.icon(s["icon"])}<h3>{e(s["name"])}</h3><p>{e(s["short"])}</p><span class="go">View service</span></a></li>'
         for s in C.SERVICES)
-    body = page_head("Services", "Eight services that cover the full journey of data, from the first question in the field to the system that runs your business.", [("Services", "services/")]) + \
+    body = page_head("Services", "Nine services that cover the full journey of data, from the first question in the field to the system that runs your business.", [("Services", "services/")]) + \
         f'<section class="band"><div class="wrap"><ul class="svc-list">{rows}</ul></div></section>' + cta()
-    page("services/", "Services", "Research and MEL, analytics and BI, data engineering, ERPNext, web development, cloud, GIS and training in West Africa.", body, "services", crumbs=[("Services", "services/")])
+    page("services/", "Services", "Research and MEL, analytics and BI, data engineering, ERPNext, custom software, website development, cloud, GIS and training in West Africa.", body, "services", crumbs=[("Services", "services/")])
 
     for s in C.SERVICES:
         projects = [p for p in PROJECTS if s["slug"] in p["services"]]
@@ -437,10 +460,11 @@ def build_services():
     {sol_html}
   </div>
   <aside>
-    {photo("service-" + s["slug"] + ".jpg", "map" if s["icon"] == "map" else {"survey":"survey","chart":"chart","flow":"flow","erp":"erp","web":"web","cloud":"cloud","train":"survey"}[s["icon"]], "svc-" + s["slug"], "photo photo--tall", alt=s["name"])}
+    {photo("service-" + s["slug"] + ".jpg", "map" if s["icon"] == "map" else {"survey":"survey","chart":"chart","flow":"flow","erp":"erp","web":"web","cloud":"cloud","train":"survey","app":"erp"}[s["icon"]], "svc-" + s["slug"], "photo photo--tall", alt=s["name"])}
     <div class="toolgroups" style="grid-template-columns:1fr;margin-top:2rem"><div><h3>Tools we use for this</h3><ul>{tools}</ul></div></div>
   </aside>
 </div></section>
+{service_extra(s)}
 <section class="band band--mist"><div class="wrap">
   <div class="sec-head"><h2>Related work</h2><p>Projects where we delivered this service.</p></div>
   <div class="grid grid--3">{tiles}</div>{more}
@@ -507,7 +531,10 @@ def build_work():
         tools = "".join(f'<a class="chip" href="{{R}}work/?tool={t}">{e(C.TOOLS[t])}</a>' for t in p["tools"])
         built = "".join(f"<li>{e(x)}</li>" for x in p["built"])
         res = "".join(f"<li>{e(x)}</li>" for x in p["results"])
-        link = f'<a class="btn btn--primary" href="{e(p["link"])}" rel="noopener">Open the live project</a>' if p.get("link") else ""
+        if p.get("link", "").startswith("../"):
+            link = f'<a class="btn btn--primary" href="{e(p["link"])}">See the product page</a>'
+        else:
+            link = f'<a class="btn btn--primary" href="{e(p["link"])}" rel="noopener">Open the live project</a>' if p.get("link") else ""
         year = f'<div><dt>Year</dt><dd>{e(p["year"])}</dd></div>' if p.get("year") else ""
         related = [q for q in PROJECTS if q["slug"] != p["slug"] and set(q["services"]) & set(p["services"])][:3]
         body = f'''<section class="page-head"><div class="wrap">
@@ -543,6 +570,67 @@ def build_work():
              crumbs=[("Work", "work/"), (p["title"], f'work/{p["slug"]}/')])
 
 
+def solution_button(x):
+    if x.get("page"):
+        return f'<div class="btn-row"><a class="btn btn--primary" href="{{R}}{x["page"]}">See {e(x["name"])}</a><a class="btn btn--ghost" href="{{R}}contact/?service={x["slug"]}">Book a free demo</a></div>'
+    return f'<a class="btn btn--primary" href="{{R}}contact/?service={x["slug"]}">Ask for a quote</a>'
+
+
+def hosting_block(title="Hosted your way"):
+    cards = "".join(f'<div class="host-card">{G.icon(ic, 40)}<h3>{e(a)}</h3><p>{e(b)}</p></div>'
+                    for (a, b), ic in zip(C.HOSTING, ["cloud", "web", "erp"]))
+    return f'''<section class="band band--white"><div class="wrap">
+<div class="sec-head"><h2>{e(title)}</h2><p>Every system we build can run in the place that suits you best. You can move it later without losing data.</p></div>
+<div class="grid grid--3">{cards}</div></div></section>'''
+
+
+def build_orchardone():
+    O = C.ORCHARDONE
+    S = C.SITE
+    feats = "".join(f'<div class="feat"><span class="tick" aria-hidden="true"></span><div><h3>{e(a)}</h3><p>{e(t)}</p></div></div>' for a, t in O["features"])
+    flyers = "".join(f'<a class="flyer-thumb" href="{{R}}img/brand/{f}"><img src="{{R}}img/brand/{f}" alt="OrchardOne brochure page {i}" width="540" height="960" loading="lazy"></a>'
+                     for i, f in enumerate(O["brochure"], 1))
+    body = f'''<section class="page-head product-head"><div class="wrap split" style="align-items:center">
+<div>
+{crumbs_html([("OrchardOne", "orchardone/")])}
+<span class="badge">New: farm management system</span>
+<h1>OrchardOne</h1>
+<p class="tagline">{e(O["tagline"])}</p>
+<p class="lead">{e(O["intro"])}</p>
+<div class="btn-row"><a class="btn btn--primary" href="{{R}}contact/?service=orchardone">Book a free demo</a><a class="btn btn--ghost" href="tel:+{S["phone_raw"]}">Call {e(S["phone"])}</a></div>
+</div>
+{photo("orchardone-hero.jpg", "erp", "oo-hero", "photo photo--std", alt="OrchardOne season overview on a laptop and the field officer app on a phone")}
+</div></section>
+
+<section class="band"><div class="wrap split--even split" style="align-items:center">
+  {photo("orchardone-field.jpg", "survey", "oo-field", "photo photo--std", alt="OrchardOne field officer app screens: tasks, paclobutrazol application and loan request")}
+  <div class="prose"><span class="badge">Field officer app</span><h2>Works with no network</h2>
+  <p class="lead">Register farmers, map plots by walking the boundary, and capture pruning, paclobutrazol, flowering and fruit set with photos and GPS. Everything sends itself when the network returns.</p>
+  <ul class="checks"><li>Today, this week and overdue tasks for each officer</li><li>Forms that save on the phone with no network</li><li>Photos, time and GPS location on every record</li><li>Loan requests from the field, sent for manager approval</li></ul></div>
+</div></section>
+
+<section class="band band--white"><div class="wrap split--even split" style="align-items:center">
+  <div class="prose"><span class="badge">Management web portal</span><h2>See your whole season live</h2>
+  <p class="lead">Crop calendar progress, plot maps, officer performance and a live feed from the field. Every report exports to Excel.</p>
+  <ul class="checks"><li>Season overview with farmers, plots, trees and expected volume</li><li>Crop calendar progress and overdue tasks</li><li>Loan recovery: disbursed, repaid and outstanding</li><li>Officer performance and visit history</li></ul></div>
+  {photo("orchardone-portal.jpg", "chart", "oo-portal", "photo photo--std", alt="OrchardOne management portal with season overview and loan recovery screens")}
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="sec-head"><h2>Built for African outgrower schemes</h2><p>Designed with field officers and managers who run mango, pineapple and other outgrower programmes in Ghana, Côte d'Ivoire and Burkina Faso.</p></div>
+  <div class="feat-grid">{feats}</div>
+</div></section>
+{hosting_block("Run OrchardOne where it suits you")}
+<section class="band"><div class="wrap">
+  <div class="sec-head"><h2>Brochure</h2><p>Share these pages with your team. Tap any page to open it full size.</p></div>
+  <div class="brochure">{flyers}</div>
+</div></section>
+''' + cta("Book a free demo for your company", "We will show OrchardOne with your crops, your regions and your season, and talk through hosting and pricing.")
+    ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OrchardOne", "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web, Android", "description": O["intro"], "publisher": {"@type": "Organization", "name": "FieldBridge Analytics"}}
+    page("orchardone/", "OrchardOne: outgrower management system", "OrchardOne by FieldBridge Analytics: farmers, plots, field officers, crop calendar and farmer loans in one system, with an offline app for the field.", body, "orchardone", jsonld=ld, crumbs=[("OrchardOne", "orchardone/")])
+
+
 def build_solutions():
     blocks = []
     for x in C.SOLUTIONS:
@@ -551,7 +639,7 @@ def build_solutions():
         blocks.append(f'''<div class="solution" id="{x["slug"]}">
 <div><h2>{e(x["name"])}</h2><p class="lead">{e(x["short"])}</p><p class="for"><strong>Best for:</strong> {e(x["for"])}</p>
 <p class="for"><strong>Built from:</strong> {refs}</p></div>
-<div><h3 style="font-size:var(--s1)">What is included</h3><ul class="checks">{inc}</ul><a class="btn btn--primary" href="{{R}}contact/?service={x["slug"]}">Ask for a quote</a></div>
+<div><h3 style="font-size:var(--s1)">What is included</h3><ul class="checks">{inc}</ul>{solution_button(x)}</div>
 </div>''')
     body = page_head("Solutions", "Packaged versions of systems we have already built and run. Faster to deliver, easier to budget for.", [("Solutions", "solutions/")]) + \
         f'<section class="band"><div class="wrap">{"".join(blocks)}</div></section>' + cta("Need something that is not on this list?", "Most of our work is custom. Tell us the problem and we will propose the simplest system that solves it.")
@@ -836,6 +924,7 @@ def build_meta_files():
         f.write(G.favicon_svg())
     with open(os.path.join(DIST, "img", "og.svg"), "w") as f:
         f.write(G.og_svg())
+    os.makedirs(os.path.join(DIST, "img", "fallback"), exist_ok=True)
     with open(os.path.join(DIST, "img", "fallback", "portrait.svg"), "w") as f:
         f.write(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><rect width="400" height="500" fill="#14352a"/>
 {G.aerial_body(G.rng_for("portrait"), 400, 500, cell=110, trees=5)}
@@ -863,7 +952,7 @@ def main():
         fp = os.path.join(STATIC, "img", fn)
         if os.path.isfile(fp):
             shutil.copy(fp, os.path.join(DIST, "img", fn))
-    build_home(); build_services(); build_industries(); build_work(); build_solutions()
+    build_home(); build_orchardone(); build_services(); build_industries(); build_work(); build_solutions()
     build_tools(); build_demos(); build_about(); build_contact(); build_insights(); build_legal(); build_gallery(); build_404()
     build_meta_files()
     print(f"Built {len(PAGES)} pages into {DIST}")

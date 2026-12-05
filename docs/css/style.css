@@ -423,3 +423,25 @@ textarea { min-height: 160px; resize: vertical; }
 .g-item img { width: 100%; height: auto; }
 .g-item a:hover img { opacity: .9; }
 .g-item figcaption { padding: .75rem 1rem .9rem; color: var(--muted); font-size: .92rem; }
+
+/* Product and hosting */
+.badge { display: inline-block; background: var(--sun); color: #1a1205; font-weight: 700; font-size: .85rem; padding: .38rem .85rem; border-radius: 999px; margin-bottom: 1rem; }
+.product-head h1 { font-size: var(--s5); margin-bottom: .15em; }
+.tagline { font: 650 var(--s2)/1.25 var(--f-display); color: var(--sun); margin-bottom: .8rem; max-width: 30ch; }
+.host-card { background: var(--glass); border: 1px solid var(--line); border-radius: var(--r-m); padding: 1.6rem; }
+.host-card .ic { color: var(--lime); margin-bottom: 1rem; }
+.host-card h3 { font-size: var(--s1); margin-bottom: .4rem; }
+.host-card p { color: var(--muted); margin: 0; }
+.feat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.4rem; }
+.feat { display: flex; gap: 1rem; align-items: flex-start; background: var(--glass); border: 1px solid var(--line); border-radius: var(--r-m); padding: 1.2rem 1.3rem; }
+.feat .tick { flex: none; width: 30px; height: 30px; border-radius: 8px; background: var(--sun); position: relative; }
+.feat .tick::after { content: ""; position: absolute; left: 9px; top: 7px; width: 11px; height: 7px; border-left: 3px solid #1a1205; border-bottom: 3px solid #1a1205; transform: rotate(-45deg); }
+.feat h3 { font-size: var(--s1); margin-bottom: .25rem; }
+.feat p { color: var(--muted); margin: 0; font-size: .96rem; }
+@media (max-width: 760px) { .feat-grid { grid-template-columns: 1fr; } }
+.brochure { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.flyer-thumb { display: block; border-radius: var(--r-m); overflow: hidden; border: 1px solid var(--line); }
+.flyer-thumb:hover { border-color: var(--lime); }
+.flyer-thumb img, .flyer { width: 100%; height: auto; }
+.flyer { border-radius: var(--r-l); border: 1px solid var(--line); }
+@media (max-width: 900px) { .brochure { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

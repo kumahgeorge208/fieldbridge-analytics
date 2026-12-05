@@ -54,6 +54,7 @@ ICON_PATHS = {
     "web": '<rect x="4" y="8" width="40" height="32" rx="3"/><path d="M4 16h40"/><circle cx="9" cy="12" r="1"/><circle cx="13" cy="12" r="1"/><rect x="10" y="22" width="13" height="12"/><path d="M28 23h10M28 28h10M28 33h6"/>',
     "cloud": '<path d="M14 30a8 8 0 1 1 3-15 10 10 0 0 1 19 3 6 6 0 0 1-1 12z"/><path d="M18 36v5M30 36v5M14 41h20"/>',
     "map": '<path d="M4 11l12-5 16 5 12-5v31l-12 5-16-5-12 5z"/><path d="M16 6v31M32 11v31"/><circle cx="24" cy="22" r="3"/>',
+    "app": '<rect x="4" y="8" width="30" height="24" rx="3"/><path d="M4 14h30"/><rect x="30" y="18" width="14" height="24" rx="3"/><path d="M35 38h4"/><path d="M10 20h10M10 25h14"/>',
     "train": '<rect x="5" y="7" width="38" height="24" rx="2"/><path d="M15 41l9-10 9 10"/><path d="M12 15h14M12 21h10"/><circle cx="35" cy="17" r="3"/>',
 }
 
