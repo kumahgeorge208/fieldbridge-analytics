@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /fieldbridge-analytics/contact/thanks/
+
+Sitemap: https://kumahgeorge208.github.io/fieldbridge-analytics/sitemap.xml
