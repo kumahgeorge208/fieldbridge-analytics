@@ -25,6 +25,8 @@ e = lambda s: html.escape(str(s), quote=True)
 SVC = {s["slug"]: s for s in C.SERVICES}
 IND = {i["slug"]: i for i in C.INDUSTRIES}
 PROJECTS = [p for p in C.PROJECTS if p.get("publish", True)]
+# Our own products and live projects first, work done in employment after them
+PROJECTS.sort(key=lambda p: (p["client"] == getattr(C, "EXPORTER", ""), not p.get("featured"), p["status"] != "Live"))
 PRJ = {p["slug"]: p for p in PROJECTS}
 PAGES = []  # for sitemap
 BASE = "/" + C.SITE["url"].split("://", 1)[1].split("/", 1)[1].strip("/") + "/" if C.SITE["url"].count("/") > 2 else "/"
@@ -274,7 +276,22 @@ def crumbs_html(items):
     return '<nav class="crumbs" aria-label="Breadcrumb">' + '<span aria-hidden="true">/</span>'.join(parts) + "</nav>"
 
 
+BG_GRAD = "linear-gradient(90deg,rgba(8,20,13,.94) 0%,rgba(8,20,13,.82) 45%,rgba(8,20,13,.55) 100%),linear-gradient(180deg,rgba(8,20,13,.15),rgba(11,26,18,.95))"
+PAGE_BG = {
+    "services/": "bg-forest-aerial.jpg", "work/": "bg-forest-mist.jpg", "industries/": "bg-industrial.jpg",
+    "about/": "bg-adomi-river.jpg", "contact/": "bg-field-pond.jpg", "solutions/": "bg-forest-canopy.jpg",
+    "tools/": "bg-forest-canopy.jpg", "demos/": "bg-forest-mist.jpg", "insights/": "bg-forest-aerial.jpg", "gallery/": "bg-field-pond.jpg",
+}
+
+
 def page_head(title, lead, crumbs, extra=""):
+    bg = PAGE_BG.get(crumbs[0][1]) if crumbs else None
+    if bg and os.path.exists(os.path.join(STATIC, "img", "bg", bg)):
+        return f'''<section class="page-head has-bg" style="background-image:{BG_GRAD},url('{{R}}img/bg/{bg}')"><div class="wrap">
+{crumbs_html(crumbs)}
+<h1>{e(title)}</h1>
+<p class="lead">{e(lead)}</p>{extra}
+</div></section>'''
     return f'''<section class="page-head"><div class="wrap">
 {crumbs_html(crumbs)}
 <h1>{e(title)}</h1>
@@ -282,7 +299,7 @@ def page_head(title, lead, crumbs, extra=""):
 </div></section>'''
 
 
-def cta(title="Have a data problem in the field or the office?", text="Tell us what you are working on. We reply within one working day with honest advice, even if we are not the right fit."):
+def cta(title="Got a data problem? Let's talk.", text="Send a short note about what you are working on. We reply within one working day with honest advice, even if we are not the right fit."):
     return f'''<section class="band band--tight"><div class="wrap"><div class="cta">
 <div><h2>{e(title)}</h2><p>{e(text)}</p></div>
 <div class="btn-row"><a class="btn btn--dark" href="{{R}}contact/">Book a discovery call</a></div>
@@ -358,10 +375,10 @@ def build_home():
         f'<div class="body"><h3>{e(d["name"])}</h3><p>{e(d["text"])}</p><div class="meta"><span class="chip chip--live">{"View the source code" if "github.com" in d["url"] else "Open the live demo"}</span></div></div></a>'
         for d in C.DEMOS[:3])
     body = f'''
-<section class="hero" style="background-image:url('{{R}}img/aerial-hero.svg')"><div class="wrap">
+<section class="hero" style="background-image:url('{{R}}img/bg/bg-adomi-aerial.jpg')"><div class="wrap">
   <div>
     <h1>From the plot<span class="line2">to the dashboard.</span></h1>
-    <p class="lead">We design field surveys, build data pipelines and deliver dashboards, ERP systems and websites for agriculture, development programmes and growing businesses across West Africa.</p>
+    <p class="lead">We help farms, programmes and businesses in West Africa collect good data, make sense of it, and run their work on systems that fit. Surveys, dashboards, software and websites, built by people who have done the fieldwork.</p>
     <div class="btn-row"><a class="btn btn--primary" href="{{R}}contact/">Book a discovery call</a><a class="btn btn--ghost" href="{{R}}work/">See our work</a></div>
     <div class="hero-note"><span>Ghana</span><span>Côte d'Ivoire</span><span>Burkina Faso</span></div>
   </div>
@@ -371,7 +388,7 @@ def build_home():
 <section class="band--tight" aria-label="Track record"><div class="wrap"><div class="ledger">{ledger}</div></div></section>
 
 <section class="band"><div class="wrap">
-  <div class="sec-head"><h2>What we do</h2><p>One team for the whole chain: the questionnaire, the pipeline, the dashboard and the system that runs the business. Nothing gets lost between suppliers.</p></div>
+  <div class="sec-head"><h2>What we do</h2><p>You can hire us for one piece or for the whole job. Either way, the person who designs your survey also understands the dashboard it feeds.</p></div>
   <ul class="svc-list">{svc}</ul>
 </div></section>
 
@@ -385,12 +402,12 @@ def build_home():
 </div></section>
 
 <section class="band band--dark"><div class="wrap">
-  <div class="sec-head"><h2>How a project runs</h2><p>Every engagement follows the path data takes, from the person answering a question in the field to the manager making a decision.</p></div>
+  <div class="sec-head"><h2>How a project runs</h2><p>We follow the path your data takes, from the farmer answering a question to the manager who has to decide something on Monday.</p></div>
   <ol class="process">{steps}</ol>
 </div></section>
 
 <section class="band"><div class="wrap">
-  <div class="sec-head"><h2>Selected work</h2><p>Systems running today in farms, factories, offices and communities. Work for current employers and clients is shown without confidential data.</p></div>
+  <div class="sec-head"><h2>Selected work</h2><p>A few things we have built. Most of them are live, so you can open them and click around.</p></div>
   <div class="grid grid--3">{work}</div>
   <p style="margin-top:2rem"><a class="btn btn--ghost" href="{{R}}work/">See all {len(PROJECTS)} projects</a></p>
 </div></section>
@@ -398,19 +415,19 @@ def build_home():
 <section class="band band--white"><div class="wrap field">
   {photo("field-team.jpg", "map", "field-team", "photo photo--tall", "Field team training on digital data collection", "Enumerators being trained on digital data collection")}
   <div>
-    <blockquote><p>Most data problems start in the field and get discovered in the office. We fix them where they start.</p><cite>George Kumah, founder</cite></blockquote>
-    <p class="muted" style="margin-top:1.5rem">We speak English, Twi, Fante, Ga, Ahanta and Ewe, and have trained more than 20 enumerators and extension officers in three countries.</p>
+    <blockquote><p>Most data problems start in the field and only get noticed in the office. We fix them where they start.</p><cite>George Kumah, founder</cite></blockquote>
+    <p class="muted" style="margin-top:1.5rem">We speak English, Twi, Fante, Ga, Ahanta and Ewe, which makes a real difference in a farmer interview. We have trained more than 20 enumerators and field officers.</p>
     <a class="btn btn--ghost" href="{{R}}about/">About FieldBridge</a>
   </div>
 </div></section>
 
 <section class="band"><div class="wrap">
-  <div class="sec-head"><h2>Who we work with</h2><p>Organisations that depend on what happens outside the office.</p></div>
+  <div class="sec-head"><h2>Who we work with</h2><p>Anyone whose work happens outside the office, and whose decisions happen inside it.</p></div>
   <div class="grid grid--4">{ind}</div>
 </div></section>
 
 <section class="band band--mist"><div class="wrap">
-  <div class="sec-head"><h2>Try it yourself</h2><p>Public tools we built and keep online. Open them, click around, check the data.</p></div>
+  <div class="sec-head"><h2>Try it yourself</h2><p>These are live. Open one, change a filter, download the data. It will tell you more about us than this page can.</p></div>
   <div class="grid grid--3">{demos}</div>
   <p style="margin-top:2rem" class="muted">Our tool stack includes {e(tools_line)} and more. <a href="{{R}}tools/">See every tool we use</a>.</p>
 </div></section>
@@ -437,7 +454,7 @@ def build_services():
     rows = "".join(
         f'<li><a href="{{R}}services/{s["slug"]}/">{G.icon(s["icon"])}<h3>{e(s["name"])}</h3><p>{e(s["short"])}</p><span class="go">View service</span></a></li>'
         for s in C.SERVICES)
-    body = page_head("Services", "Nine services that cover the full journey of data, from the first question in the field to the system that runs your business.", [("Services", "services/")]) + \
+    body = page_head("Services", "What we can help you with. Pick one, or talk to us about the whole picture.", [("Services", "services/")]) + \
         f'<section class="band"><div class="wrap"><ul class="svc-list">{rows}</ul></div></section>' + cta()
     page("services/", "Services", "Research and MEL, analytics and BI, data engineering, ERPNext, custom software, website development, cloud, GIS and training in West Africa.", body, "services", crumbs=[("Services", "services/")])
 
@@ -480,7 +497,7 @@ def build_industries():
     cards = "".join(
         f'<a class="tile" href="{{R}}industries/{i["slug"]}/">{photo(i["photo"], i["fb"], "ind-" + i["slug"], "cover", alt=i["name"])}'
         f'<div class="body"><h3>{e(i["name"])}</h3><p>{e(i["short"])}</p></div></a>' for i in C.INDUSTRIES)
-    body = page_head("Industries", "We work where data starts outside the office: on farms, in communities, on factory floors and in the field.", [("Industries", "industries/")]) + \
+    body = page_head("Industries", "The kinds of organisations we work with most.", [("Industries", "industries/")]) + \
         f'<section class="band"><div class="wrap"><div class="grid grid--2">{cards}</div></div></section>' + cta()
     page("industries/", "Industries", "Agriculture and agribusiness, NGOs and development, research institutions, SMEs and community organisations.", body, "industries", crumbs=[("Industries", "industries/")])
     for i in C.INDUSTRIES:
@@ -516,7 +533,7 @@ def build_work():
 <button class="btn btn--ghost" type="reset">Clear filters</button>
 </form>'''
     tiles = "".join(tile(p) for p in PROJECTS)
-    body = page_head("Work", f"{len(PROJECTS)} projects across research, analytics, automation, ERP, web and GIS. Filter by what matters to you.", [("Work", "work/")]) + f'''
+    body = page_head("Work", f"{len(PROJECTS)} projects, from field surveys to live dashboards and websites. Use the filters to find what is closest to your problem.", [("Work", "work/")]) + f'''
 <section class="band" style="padding-top:2.5rem"><div class="wrap">
 {filters}
 <p class="count" id="work-count" aria-live="polite">Showing {len(PROJECTS)} projects</p>
@@ -580,7 +597,7 @@ def hosting_block(title="Hosted your way"):
     cards = "".join(f'<div class="host-card">{G.icon(ic, 40)}<h3>{e(a)}</h3><p>{e(b)}</p></div>'
                     for (a, b), ic in zip(C.HOSTING, ["cloud", "web", "erp"]))
     return f'''<section class="band band--white"><div class="wrap">
-<div class="sec-head"><h2>{e(title)}</h2><p>Every system we build can run in the place that suits you best. You can move it later without losing data.</p></div>
+<div class="sec-head"><h2>{e(title)}</h2><p>You choose where it runs, and you can change your mind later without losing any data.</p></div>
 <div class="grid grid--3">{cards}</div></div></section>'''
 
 
@@ -590,7 +607,7 @@ def build_orchardone():
     feats = "".join(f'<div class="feat"><span class="tick" aria-hidden="true"></span><div><h3>{e(a)}</h3><p>{e(t)}</p></div></div>' for a, t in O["features"])
     flyers = "".join(f'<a class="flyer-thumb" href="{{R}}img/brand/{f}"><img src="{{R}}img/brand/{f}" alt="OrchardOne brochure page {i}" width="540" height="960" loading="lazy"></a>'
                      for i, f in enumerate(O["brochure"], 1))
-    body = f'''<section class="page-head product-head"><div class="wrap split" style="align-items:center">
+    body = f'''<section class="page-head product-head has-bg" style="background-image:{BG_GRAD},url('{{R}}img/bg/bg-forest-aerial.jpg')"><div class="wrap split" style="align-items:center">
 <div>
 {crumbs_html([("OrchardOne", "orchardone/")])}
 <span class="badge">New: farm management system</span>
@@ -617,12 +634,12 @@ def build_orchardone():
 </div></section>
 
 <section class="band"><div class="wrap">
-  <div class="sec-head"><h2>Built for African outgrower schemes</h2><p>Designed with field officers and managers who run mango, pineapple and other outgrower programmes in Ghana, Côte d'Ivoire and Burkina Faso.</p></div>
+  <div class="sec-head"><h2>Built for African outgrower schemes</h2><p>Shaped by years of watching how outgrower programmes for mango, pineapple and other crops really run day to day.</p></div>
   <div class="feat-grid">{feats}</div>
 </div></section>
 {hosting_block("Run OrchardOne where it suits you")}
 <section class="band"><div class="wrap">
-  <div class="sec-head"><h2>Brochure</h2><p>Share these pages with your team. Tap any page to open it full size.</p></div>
+  <div class="sec-head"><h2>Brochure</h2><p>Share these with your team. Tap a page to see it full size.</p></div>
   <div class="brochure">{flyers}</div>
 </div></section>
 ''' + cta("Book a free demo for your company", "We will show OrchardOne with your crops, your regions and your season, and talk through hosting and pricing.")
@@ -641,7 +658,7 @@ def build_solutions():
 <p class="for"><strong>Built from:</strong> {refs}</p></div>
 <div><h3 style="font-size:var(--s1)">What is included</h3><ul class="checks">{inc}</ul>{solution_button(x)}</div>
 </div>''')
-    body = page_head("Solutions", "Packaged versions of systems we have already built and run. Faster to deliver, easier to budget for.", [("Solutions", "solutions/")]) + \
+    body = page_head("Solutions", "Systems we have already built and tested, packaged so they are quicker to set up and easier to budget for.", [("Solutions", "solutions/")]) + \
         f'<section class="band"><div class="wrap">{"".join(blocks)}</div></section>' + cta("Need something that is not on this list?", "Most of our work is custom. Tell us the problem and we will propose the simplest system that solves it.")
     page("solutions/", "Solutions", "Ready made data and software solutions: farmer SMS alerts, ERPNext for agribusiness, field reporting automation, nonprofit finance reports, SME websites and MEL data systems.", body, "solutions", crumbs=[("Solutions", "solutions/")])
 
@@ -654,7 +671,7 @@ def build_tools():
             (f'<li><a href="{{R}}work/?tool={t}">{e(C.TOOLS[t])}<span>{count[t]} {"project" if count[t]==1 else "projects"}</span></a></li>' if count[t]
              else f'<li><a href="{{R}}services/">{e(C.TOOLS[t])}</a></li>') for t in ids)
         groups.append(f"<div><h3>{e(name)}</h3><ul>{items}</ul></div>")
-    body = page_head("Tools and technology", "The software, languages and platforms we work with every week. Click a tool to see the projects where we used it.", [("Tools and technology", "tools/")]) + f'''
+    body = page_head("Tools and technology", "The tools we use every week. Click one to see where we used it.", [("Tools and technology", "tools/")]) + f'''
 <section class="band"><div class="wrap"><div class="toolgroups">{"".join(groups)}</div></div></section>
 <section class="band band--white"><div class="wrap split--even split">
 <div class="prose"><h2>Data protection</h2><p>Every project follows Ghana's Data Protection Act, 2012 (Act 843). For clients in Europe we also work to GDPR principles.</p>
@@ -669,7 +686,7 @@ def build_demos():
         f'<div class="tile"><div class="cover">{G.cover(d["cover"], "demo-" + d["project"], d["name"])}</div><div class="body"><h3>{e(d["name"])}</h3><p>{e(d["text"])}</p>'
         f'<div class="btn-row" style="margin-top:1rem"><a class="btn btn--primary" href="{e(d["url"])}" rel="noopener">Open</a><a class="btn btn--ghost" href="{{R}}work/{d["project"]}/">Case study</a></div></div></div>'
         for d in C.DEMOS if d["project"] in PRJ)
-    body = page_head("Open data and demos", "Public tools we built and keep online. They show how we work better than any description.", [("Open data and demos", "demos/")]) + \
+    body = page_head("Open data and demos", "Dashboards, apps and websites we built that are live right now. Open any of them.", [("Open data and demos", "demos/")]) + \
         f'<section class="band"><div class="wrap"><div class="grid grid--2">{cards}</div></div></section>' + cta()
     page("demos/", "Open data and demos", "Live demos by FieldBridge Analytics: AgriIntel Africa, Ghana Forestry Watch, a crop yield prediction app and an ERPNext server.", body, "demos", crumbs=[("Open data and demos", "demos/")])
 
@@ -686,7 +703,7 @@ def build_about():
     body = page_head("About FieldBridge", A["intro"], [("About", "about/")]) + f'''
 <section class="band"><div class="wrap split">
   <div class="prose">{story}
-    <h2>Languages</h2><p>{e(", ".join(A["languages"]))}. Speaking the languages of the communities we survey means better interviews and fewer misunderstood questions.</p>
+    <h2>Languages</h2><p>{e(", ".join(A["languages"]))}. When you can ask a farmer a question in their own language, you get a better answer.</p>
     <h2>Where we work</h2><p>{e(", ".join(A["countries"]))}, and remotely for clients anywhere.</p>
   </div>
   <aside>
@@ -723,7 +740,7 @@ def build_contact():
         hp_name = "_honey"
     svc_opts = "".join(f'<option value="{e(s["name"])}">{e(s["name"])}</option>' for s in C.SERVICES)
     svc_opts += "".join(f'<option value="{e(x["name"])}">{e(x["name"])}</option>' for x in C.SOLUTIONS)
-    body = page_head("Contact", "Tell us what you are working on. We reply within one working day.", [("Contact", "contact/")]) + f'''
+    body = page_head("Contact", "Tell us what you are working on. You will hear back within one working day, even if we are not the right fit.", [("Contact", "contact/")]) + f'''
 <section class="band"><div class="wrap split">
   <form id="contact-form" class="form" {form_attrs} method="post" novalidate>
     {form_hidden}
@@ -777,7 +794,7 @@ def nice_date(d):
 
 def build_insights():
     items = "".join(f'<li><a href="{{R}}insights/{a["slug"]}/"><time datetime="{a["date"]}">{nice_date(a["date"])}</time><div><h2>{e(a["title"])}</h2><p>{e(a["summary"])}</p></div></a></li>' for a in C.ARTICLES)
-    body = page_head("Insights", "Practical notes from the field and the office on surveys, reporting and data systems.", [("Insights", "insights/")]) + \
+    body = page_head("Insights", "Notes on surveys, reporting and data systems, written from experience.", [("Insights", "insights/")]) + \
         f'<section class="band"><div class="wrap"><ul class="article-list">{items}</ul></div></section>' + cta()
     page("insights/", "Insights", "Articles on field data quality, reporting automation and data systems in West Africa.", body, "insights", crumbs=[("Insights", "insights/")])
     for a in C.ARTICLES:
@@ -939,7 +956,7 @@ def main():
     os.makedirs(DIST)
     for sub in ["css", "js", "fonts"]:
         shutil.copytree(os.path.join(STATIC, sub), os.path.join(DIST, sub))
-    for sub in ["photos", "projects", "gallery"]:
+    for sub in ["photos", "projects", "gallery", "bg"]:
         copy_images(sub)
     if C.SITE.get("form") == "php":
         for fn in ["contact.php", ".htaccess"]:

@@ -574,9 +574,38 @@ def tall_scene(W, H, screen, ph, tag=None, title=None):
 # ---------------------------------------------------------------------------
 # What to render
 # ---------------------------------------------------------------------------
+SCREENS = os.path.join(HERE, "screens")
+
+
+def shot(name):
+    """A real screenshot of one of our live projects, embedded into a device screen."""
+    import base64
+    with open(os.path.join(SCREENS, name), "rb") as f:
+        data = base64.b64encode(f.read()).decode()
+    return f'<img src="data:image/jpeg;base64,{data}" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block">'
+
+
+def scr_weather():
+    days = "".join(f'<div class="kpi" style="text-align:center"><small>{d}</small><b>{t}&deg;</b><em>{r}</em></div>' for d, t, r in
+                   [("Mon", 31, "Sunny"), ("Tue", 30, "Showers"), ("Wed", 29, "Storms"), ("Thu", 30, "Cloudy"), ("Fri", 32, "Sunny"), ("Sat", 31, "Showers")])
+    body = f'''<div class="grid2"><div class="card" style="background:{DARK};color:#fff;border:0"><div style="font-size:9px;color:#cfe0cf">Current weather, Koforidua</div>
+<div style="font:780 44px B;margin:4px 0">29&deg;C</div><div style="font-size:10px">Partly cloudy, feels like 33&deg;C</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;font-size:8.5px"><div>Wind<br><b>11 km/h</b></div><div>Humidity<br><b>78%</b></div><div>Pressure<br><b>1011 mb</b></div></div></div>
+<div class="card"><h4>Rain chance <span>next 12 hours</span></h4>{bars_svg([10, 15, 30, 55, 70, 60, 35, 20, 10, 5, 5, 10], 220, 90, hi=4, color="#3b82c4")}</div></div>
+<div class="kpis" style="grid-template-columns:repeat(6,1fr);margin-top:8px">{days}</div>
+<div class="card"><h4>Temperature and humidity <span>this week</span></h4>{line_svg([29, 30, 31, 29, 28, 30, 32, 31], 520, 70, second=[70, 74, 78, 82, 80, 76, 72, 74])}</div>'''
+    return app_shell("SkyPulse", "Weather for planning field work", body, nav=["Today", "Rain", "Wind", "Humidity", "UV", "Weekly"], brand="SkyPulse", button="Search town")
+
+
 def project_scene(p, W=800, H=500):
     s, t = p["slug"], p["title"]
     cov = p["cover"]
+    if s == "nick-j-enterprise-website":
+        return lp_scene(W, H, shot("nick-j-enterprise-website.jpg"), shot("nick-j-enterprise-website-mobile.jpg"), "Live client website")
+    if os.path.exists(os.path.join(SCREENS, s + ".jpg")):
+        return lp_scene(W, H, shot(s + ".jpg"), None, "Live project")
+    if s == "skypulse-weather":
+        return lp_scene(W, H, scr_weather(), ph_kpi("Koforidua today", "29&deg;C", "Partly cloudy", [26, 27, 29, 31, 30, 28, 27]), "Live project")
     if s == "orchardone":
         return lp_scene(W, H, scr_season(s), ph_home(), "OrchardOne")
     if s == "farmer-sms-notification-system":
@@ -632,18 +661,18 @@ def photo_scenes():
     P["training-session.jpg"] = (900, 600, lp_scene(900, 600, scr_slide("Reading your field dashboard", ["Find late tasks in under a minute", "Filter by officer, district and crop", "Export the weekly report to Excel", "Spot data quality problems early"]), None, "Hands on training"))
     P["industry-agriculture.jpg"] = (1200, 515, lp_scene(1200, 515, scr_season("ind-agri"), ph_home(), "Outgrower schemes"))
     P["industry-ngo.jpg"] = (1200, 515, lp_scene(1200, 515, scr_mel(), ph_survey(), "Programme results"))
-    P["industry-research.jpg"] = (1200, 515, lp_scene(1200, 515, scr_analysis(), ph_survey("Research survey", "Module 2"), "Quantitative analysis"))
-    P["industry-sme.jpg"] = (1200, 515, lp_scene(1200, 515, scr_site("Ama's Kitchen", "#c2410c", "Home cooked, delivered hot", [("Jollof and chicken", "GHS 65", "#f6c9a0"), ("Banku and tilapia", "GHS 80", "#f3e2c4"), ("Waakye special", "GHS 45", "#e9d6b8")]), ph_site("Ama's Kitchen", "#c2410c", "Order your lunch"), "Websites and stores"))
+    P["industry-research.jpg"] = (1200, 515, lp_scene(1200, 515, shot("ghana-agricultural-decision-support.jpg"), ph_survey("Research survey", "Module 2"), "Research and public data"))
+    P["industry-sme.jpg"] = (1200, 515, lp_scene(1200, 515, shot("nick-j-enterprise-website.jpg"), shot("nick-j-enterprise-website-mobile.jpg"), "Client website: Nick-J Enterprise"))
     P["orchardone-hero.jpg"] = (900, 600, lp_scene(900, 600, scr_season("oo"), ph_home(), "OrchardOne"))
     P["orchardone-field.jpg"] = (900, 600, phones_scene(900, 600, [ph_home(), ph_paclo(), ph_loan()], "Field officer app"))
     P["orchardone-portal.jpg"] = (900, 600, lp_scene(900, 600, scr_loans(), None, "Management web portal"))
     svc = {
         "research-surveys-mel": (scr_mel(), ph_survey(), "Surveys and MEL"),
-        "data-analytics-bi": (scr_dash("Management dashboard", "Season performance", "svc-bi"), ph_kpi("Deliveries today", "18.4 t", "Grade A 84%", [30, 42, 38, 51, 60, 58, 72]), "Dashboards"),
+        "data-analytics-bi": (shot("ghana-agricultural-decision-support.jpg"), ph_kpi("Deliveries today", "18.4 t", "Grade A 84%", [30, 42, 38, 51, 60, 58, 72]), "Dashboards"),
         "data-engineering-automation": (scr_pipeline(), ph_sms(), "Automation"),
         "erp-systems": (scr_erp(), ph_kpi("Stock value", "GHS 84,210", "3 warehouses", [60, 58, 64, 70, 66, 72, 75]), "ERPNext"),
         "custom-software": (scr_season("svc-cs"), ph_paclo(), "Hosted online or on your server"),
-        "website-development": (scr_site("Bright Pharmacy", "#0f766e", "Your health, closer to home", [("Prescriptions", "Upload online", "#cdeae6"), ("Baby care", "Shop now", "#f3dfe8"), ("Vitamins", "From GHS 25", "#f6e7b8")]), ph_site("Bright Pharmacy", "#0f766e", "Your health, closer to home"), "Websites"),
+        "website-development": (shot("nick-j-enterprise-website.jpg"), shot("nick-j-enterprise-website-mobile.jpg"), "Websites"),
         "cloud-devops": (scr_term(), ph_kpi("Server uptime", "99.9%", "last 30 days", [99, 100, 99.8, 100, 100, 99.9, 100]), "Cloud and DevOps"),
         "gis-geospatial": (scr_map(), ph_survey("Walk boundary", "Plot PL-1180"), "GIS"),
         "training-capacity-building": (scr_slide("Power BI for agronomy teams", ["Connect to the weekly visit data", "Build a page in 20 minutes", "Share safely with managers", "Read trends, not just totals"]), ph_kpi("Quiz score", "92%", "18 participants", [60, 68, 75, 80, 86, 90, 92]), "Training"),
